@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#01060e">
+  <title>J.A.R.V.I.S. CORE V5.6 · KEYBOARD & YOUTUBE FIXED</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <!-- Transparent AR Camera HUD Overlay (V5.1) -->
+  <div id="arHudOverlay" class="ar-hud-overlay hidden" aria-hidden="true">
+    <div class="ar-top-bar">
+      <div class="ar-text-group">
+        <span class="ar-label">TIME</span>
+        <b id="arTime">--:--:--</b>
+        <small id="arDate">-- --- ----</small>
+      </div>
+      <div class="ar-text-group ar-right">
+        <span class="ar-label">CPU</span>
+        <b id="arCpu">--%</b>
+      </div>
+    </div>
+    <div class="ar-bottom-bar">
+      <div class="ar-text-group">
+        <span class="ar-label">HEART RATE</span>
+        <b id="arBpm">-- BPM</b>
+      </div>
+      <div class="ar-text-group ar-center">
+        <span class="ar-label">EMOTION</span>
+        <b id="arEmotion">WAITING</b>
+      </div>
+      <button id="exitTransparentModeBtn" class="ar-exit-btn" title="ออกจากโหมดโปร่งใส">EXIT AR</button>
+    </div>
+  </div>
+  <div class="scanlines"></div>
+
+  <!-- Layer for Floating App Popups -->
+  <div id="popupLayer" class="popup-layer"></div>
+
+  <!-- Dual Air Cursors (Hand 1 Cyan, Hand 2 Orange) -->
+  <div id="airCursor" class="air-cursor hidden" aria-hidden="true">
+    <span class="cursor-ring"></span>
+    <span class="cursor-dot"></span>
+    <small id="cursorLabel">H1</small>
+  </div>
+  <div id="airCursor2" class="air-cursor cursor-hand2 hidden" aria-hidden="true">
+    <span class="cursor-ring"></span>
+    <span class="cursor-dot"></span>
+    <small id="cursorLabel2">H2</small>
+  </div>
+
+  <!-- Top Timeline Bar (01 - 30) like Stark HUD -->
+  <header class="timeline-bar">
+    <div id="timelineNums" class="timeline-nums"></div>
+    <div class="timeline-brand">
+      <span class="stark-tag">STARK INDUSTRIES</span>
+      <span class="ver-tag">CORE V5.6</span>
+    </div>
+  </header>
+
+  <!-- Main 3-Column Iron Man HUD Layout -->
+  <main class="hud-layout">
+    <!-- LEFT COLUMN: Date/Time, System Storage, Energy, Network, Quick Google Search -->
+    <aside class="hud-col left-col">
+      <!-- Date & Clock Ring Widget -->
+      <section class="hud-card date-widget">
+        <div class="date-ring">
+          <small id="monthLabel">DEC</small>
+          <strong id="dayNum">23</strong>
+        </div>
+        <div class="clock-info">
+          <span id="weekdayLabel" class="muted">WEDNESDAY</span>
+          <b id="clockText" class="big-clock">11:05:00</b>
+          <div class="pill-row">
+            <span class="mini-pill" id="camBadge">CAM: OFF</span>
+            <span class="mini-pill" id="micBadge">MIC: OFF</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Storage / Drive Bars -->
+      <section class="hud-card">
+        <div class="card-title">STORAGE &amp; MEMORY</div>
+        <div class="bar-item">
+          <div class="bar-label"><span>DRIVE C:</span><span>450 GB</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width: 54%"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-label"><span>CORE CACHE</span><span>19.9 GB</span></div>
+          <div class="bar-track"><div class="bar-fill green" style="width: 38%"></div></div>
+        </div>
+      </section>
+
+      <!-- Energy & Network Gauge Row -->
+      <section class="gauge-row">
+        <div class="hud-card gauge-box">
+          <div class="mini-ring cyan-ring">
+            <small>ENERGY</small>
+            <b id="energyText">100%</b>
+          </div>
+          <span class="gauge-sub">UPTIME <i id="uptimeText">00:00</i></span>
+        </div>
+        <div class="hud-card gauge-box">
+          <div class="mini-ring blue-ring">
+            <small>UP / DOWN</small>
+            <b>0.0 KB</b>
+          </div>
+          <span class="gauge-sub">POPUPS: <i id="popupBadge">0</i></span>
+        </div>
+      </section>
+
+      <!-- Quick Google Search -->
+      <section class="hud-card">
+        <div class="card-title">GOOGLE SEARCH</div>
+        <form id="quickSearchForm" class="search-form">
+          <input id="quickSearchInput" type="text" placeholder="ค้นหาใน Google...">
+          <button type="submit" class="hud-btn-sm">GO</button>
+        </form>
+      </section>
+
+      <!-- Biometric & Face/Eye Telemetry (V4.9 Full) -->
+      <section class="hud-card bio-card">
+        <div class="card-title">BIO-SCAN · FULL TELEMETRY</div>
+        <div class="bio-grid">
+          <div class="bio-item"><small>HEART RATE</small><b id="bioBpm">-- BPM</b></div>
+          <div class="bio-item"><small>BREATHING</small><b id="bioBreath">-- RPM</b></div>
+          <div class="bio-item"><small>EMOTION</small><b id="bioEmotion">WAITING</b></div>
+          <div class="bio-item"><small>EYE / FOCUS</small><b id="bioEye">IDLE</b></div>
+          <div class="bio-item"><small>BLINK RATE</small><b id="bioBlinkRate">0 /min</b></div>
+          <div class="bio-item"><small>FATIGUE</small><b id="bioFatigue">0%</b></div>
+          <div class="bio-item"><small>HEAD POSE</small><b id="bioPose">--</b></div>
+          <div class="bio-item"><small>LUX / SNR</small><b id="bioLuxSnr">--</b></div>
+        </div>
+        <div class="bio-meta-bar">
+          <span>JITTER: <i id="bioJitter">--</i></span>
+          <span>SUIT DEP: <i id="bioSuitRem">6 LEFT</i></span>
+          <span>LOAD: <i id="bioLoad">--</i></span>
+        </div>
+        <div class="bio-status-row">
+          <span id="bioFaceBadge" class="mini-pill">FACE: OFF</span>
+          <span id="bioStressText" class="bio-note">เปิดกล้องเพื่อเริ่มสแกน (ค่าประมาณ)</span>
+        </div>
+      </section>
+
+      <!-- System Control Buttons -->
+      <div class="action-row">
+        <button id="groqKeyBtn" class="hud-btn">AI KEY</button>
+        <button id="toggleLabBtn" class="hud-btn">SUIT LAB</button>
+        <button id="toggleHandTrackBtn" class="hud-btn active-toggle">HAND: ON</button>
+        <button id="togglePredictBtn" class="hud-btn active-toggle">PRED: ON</button>
+        <button id="toggleBioDataPopupBtn" class="hud-btn">BIO DATA</button>
+        <button id="toggleTransparentModeBtn" class="hud-btn">AR CLEAR</button>
+        <button id="toggleBioPopupsBtn" class="hud-btn">BIO PIPS</button>
+        <button id="closeAllPopupsBtn" class="hud-btn danger">CLOSE</button>
+      </div>
+    </aside>
+
+    <!-- CENTER COLUMN: Stark Arc Reactor Diagnostics + Core Controls -->
+    <section class="hud-col center-col">
+      <div class="center-header">
+        <div class="title-glow">J.A.R.V.I.S. CORE</div>
+        <div class="center-sub">
+          <span id="sysState">SYSTEM: STANDBY</span>
+          <span class="sep">·</span>
+          <span id="gestureState">HAND: NOT DETECTED</span>
+        </div>
+      </div>
+
+      <div class="reactor-stage">
+        <div class="hud-arc arc-outer"></div>
+        <div class="hud-arc arc-ticks"></div>
+        <div class="hud-arc arc-mid"></div>
+        <div class="hud-arc arc-inner"></div>
+
+        <!-- Side Diagnostic Wings -->
+        <div class="diag-wing left-wing">
+          <span class="wing-label">SYSTEM DIAGNOSTICS</span>
+          <div class="wing-bars">
+            <div class="wbar"><i style="height:64%"></i></div>
+            <div class="wbar"><i style="height:42%"></i></div>
+            <div class="wbar"><i style="height:78%"></i></div>
+            <div class="wbar"><i style="height:55%"></i></div>
+          </div>
+          <span class="wing-val" id="diagLeftVal">CPU 36%</span>
+        </div>
+
+        <div class="diag-wing right-wing">
+          <span class="wing-label">USB &amp; MODULES</span>
+          <div class="wing-metric"><span>CORE</span><b>100%</b></div>
+          <div class="wing-metric"><span>SYNC</span><b>54%</b></div>
+          <div class="wing-metric"><span>HAND</span><b id="wingHandMode">2X</b></div>
+        </div>
+
+        <!-- Central Reactor Core -->
+        <div class="core" id="jarvisCore">
+          <div class="core-ring-inner"></div>
+          <div class="core-content">
+            <div class="core-title">FLIGHT</div>
+            <div class="core-sub" id="coreStatusText">ONLINE · V5.6</div>
+            <div class="core-wave" id="voiceWave">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <div class="core-controls">
+              <button id="cameraBtn" class="core-btn" title="เปิด/ปิดกล้อง">
+                <span class="btn-icon">📷</span>
+                <span id="camBtnText">CAMERA</span>
+              </button>
+              <button id="micBtn" class="core-btn" title="เปิด/ปิดไมค์">
+                <span class="btn-icon">🎙</span>
+                <span id="micBtnText">MIC</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress / Status Bars under Reactor -->
+      <div class="center-bars">
+        <div class="c-bar-row"><span>SYNC</span><div class="bar-track"><div class="bar-fill" style="width:54%"></div></div><b>54%</b></div>
+        <div class="c-bar-row"><span>POWER</span><div class="bar-track"><div class="bar-fill green" style="width:100%"></div></div><b>100%</b></div>
+      </div>
+    </section>
+
+    <!-- RIGHT COLUMN: Weather, CPU/RAM/SWAP, Quick Links, Notes/Voice Log -->
+    <aside class="hud-col right-col">
+      <!-- Weather & System Metrics -->
+      <section class="hud-card weather-sys-card">
+        <div class="weather-box">
+          <div class="temp-ring"><b>26°</b></div>
+          <div class="weather-info">
+            <small>KHON KAEN, TH</small>
+            <span>HUD ONLINE</span>
+          </div>
+        </div>
+        <div class="sys-metrics">
+          <div class="bar-item">
+            <div class="bar-label"><span>CPU</span><b id="cpuText">36%</b></div>
+            <div class="bar-track"><div id="cpuBar" class="bar-fill" style="width:36%"></div></div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-label"><span>RAM</span><b id="ramText">30%</b></div>
+            <div class="bar-track"><div id="ramBar" class="bar-fill green" style="width:30%"></div></div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-label"><span>SWAP</span><b id="swapText">16%</b></div>
+            <div class="bar-track"><div id="swapBar" class="bar-fill amber" style="width:16%"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick Web Links List (Stark Right Panel) -->
+      <section class="hud-card links-card">
+        <div class="card-title">QUICK ACCESS</div>
+        <div class="quick-links-grid">
+          <button class="qlink-btn" data-app="youtube">▶ YouTube</button>
+          <button class="qlink-btn" data-app="facebook">f Facebook</button>
+          <button class="qlink-btn" data-app="instagram">◎ Instagram</button>
+          <button class="qlink-btn" data-app="tiktok">♪ TikTok</button>
+          <button class="qlink-btn" data-app="google">G Google</button>
+          <button class="qlink-btn" data-app="notes">✎ Notes</button>
+        </div>
+      </section>
+
+      <!-- Notepad / Voice Log -->
+      <section class="hud-card notes-card">
+        <div class="card-title">NOTEPAD &amp; VOICE LOG</div>
+        <div id="voiceLog" class="voice-log">กดปุ่มไมค์หรือพิมพ์คุยกับจาร์วิส...</div>
+        <div id="groqKeyPanel" style="display:none;margin-bottom:6px;">
+          <div class="search-form">
+            <input id="groqKeyInput" type="password" placeholder="วาง Groq API Key (gsk_...) แล้วกด SAVE">
+            <button type="button" id="groqKeySaveBtn" class="hud-btn-sm">SAVE</button>
+          </div>
+        </div>
+        <form id="jarvisChatForm" class="search-form" style="margin-bottom:6px;">
+          <input id="jarvisChatInput" type="text" placeholder="พิมพ์คุยกับ J.A.R.V.I.S...">
+          <button type="submit" class="hud-btn-sm">SEND</button>
+        </form>
+        <textarea id="sideNotes" class="side-notes" placeholder="จดโน้ตด่วนที่นี่..."></textarea>
+      </section>
+    </aside>
+  </main>
+
+  <!-- Resizable Main Live Camera Preview PiP -->
+  <div id="cameraPip" class="camera-pip hidden" style="width:270px;height:218px;">
+    <div class="pip-head">
+      <span>⋮⋮ CAMERA · MASTER</span>
+      <div class="pip-actions">
+        <button id="pipSizeSm" class="pip-btn" title="ขนาดเล็ก">S</button>
+        <button id="pipSizeMd" class="pip-btn" title="ขนาดกลาง">M</button>
+        <button id="pipSizeLg" class="pip-btn" title="ขนาดใหญ่">L</button>
+        <button id="flipCamBtn" class="pip-btn" title="สลับกล้อง">↻</button>
+        <button id="hidePipBtn" class="pip-btn" title="ปิดกล้อง">✕</button>
+      </div>
+    </div>
+    <div class="pip-body">
+      <video id="cameraVideo" autoplay muted playsinline></video>
+      <canvas id="handCanvas"></canvas>
+    </div>
+    <div class="pip-foot" id="handLabel">รอการตรวจจับมือ (สูงสุด 2 มือ)...</div>
+    <div class="pip-resize-handle" id="pipResizeHandle" title="ลากเพื่อปรับขนาด">◢</div>
+  </div>
+
+  <!-- Separate Popup 1: Face & Bio Scan PiP -->
+  <div id="facePopup" class="cam-sub-popup hidden" style="left:18px;bottom:76px;width:230px;height:168px;">
+    <div class="pip-head face-head">
+      <span>⋮⋮ FACE / BIO POPUP</span>
+      <div class="pip-actions">
+        <button id="toggleFacePopupBtn" class="pip-btn" title="ซ่อน">✕</button>
+      </div>
+    </div>
+    <div class="pip-body">
+      <canvas id="faceCanvas"></canvas>
+    </div>
+    <div class="pip-foot" id="facePopupFoot">FACE: -- · BPM: --</div>
+  </div>
+
+  <!-- Separate Popup 2: Hand Tracking PiP -->
+  <div id="handPopup" class="cam-sub-popup hidden" style="left:260px;bottom:76px;width:230px;height:168px;">
+    <div class="pip-head hand-head">
+      <span>⋮⋮ HAND TRACK POPUP</span>
+      <div class="pip-actions">
+        <button id="toggleHandPopupBtn" class="pip-btn" title="ซ่อน">✕</button>
+      </div>
+    </div>
+    <div class="pip-body">
+      <canvas id="handOnlyCanvas"></canvas>
+    </div>
+    <div class="pip-foot" id="handPopupFoot">HANDS: 0 · JITTER: -- · PRED: ON</div>
+  </div>
+
+    <!-- Separate Popup 3: Multi-Person Biometric Telemetry Data Popup (V5.0) -->
+  <div id="bioDataPopup" class="cam-sub-popup bio-data-popup hidden" style="right:18px;top:54px;width:310px;height:auto;min-height:220px;">
+    <div class="pip-head bio-data-head">
+      <span>◈ BIO TELEMETRY · MULTI-PERSON</span>
+      <div class="pip-actions">
+        <button id="closeBioDataPopupBtn" class="pip-btn" title="ซ่อน">✕</button>
+      </div>
+    </div>
+    <div class="bio-popup-body" id="bioPopupBody">
+      <div class="bio-empty">เปิดกล้องเพื่อเริ่มสแกนใบหน้า (รองรับสูงสุด 4 คนพร้อมกัน)</div>
+    </div>
+    <div class="pip-foot" id="bioPopupFoot">PEOPLE: 0 · HAND TRACK: ON</div>
+  </div>
+
+  <!-- Iron Man Suit Assembly 3D Lab Drawer (V5.0) -->
+  <section id="labDrawer" class="lab-drawer hidden">
+    <div class="lab-head">
+      <div>
+        <span class="eyebrow">STARK SUIT ASSEMBLY BAY · V5.6</span>
+        <b id="sceneTitle">MARK LXXXV · 0% ASSEMBLED</b>
+      </div>
+      <div class="lab-actions">
+        <button class="scene-tab active" data-mark="mk85">MK-85</button>
+        <button class="scene-tab" data-mark="mk3">MK-III</button>
+        <button class="scene-tab" data-mark="mk7">MK-VII</button>
+        <button id="assembleAllBtn" class="hud-btn-sm">ASSEMBLE ALL</button>
+        <button id="resetSuitBtn" class="hud-btn-sm">DISASSEMBLE</button>
+        <button id="resetViewBtn" class="hud-btn-sm">RESET VIEW</button>
+        <button id="closeLabBtn" class="hud-btn-sm danger">✕</button>
+      </div>
+    </div>
+    <div class="suit-lab-body">
+      <div id="scene" class="lab-scene"></div>
+      <aside class="suit-panel">
+        <div class="suit-progress-box">
+          <div class="bar-label"><span>ASSEMBLY PROGRESS</span><b id="suitPctText">0%</b></div>
+          <div class="bar-track"><div id="suitPctBar" class="bar-fill amber" style="width:0%"></div></div>
+        </div>
+        <div class="suit-parts-list" id="suitPartsList"></div>
+        <div class="suit-hint">คลิกที่ชิ้นส่วนด้านขวา (หรือใช้ Pinch) เพื่อต่อ/ถอดเกราะ · สถานะถูกบันทึกอัตโนมัติ</div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Bottom Circular Dock (like Iron Man HUD) -->
+  <footer class="hud-dock">
+    <button class="dock-btn" data-app="youtube" title="YouTube"><span class="ic yt">▶</span></button>
+    <button class="dock-btn" data-app="facebook" title="Facebook"><span class="ic fb">f</span></button>
+    <button class="dock-btn" data-app="instagram" title="Instagram"><span class="ic ig">◎</span></button>
+    <button class="dock-btn" data-app="tiktok" title="TikTok"><span class="ic tt">♪</span></button>
+    <button class="dock-btn" data-app="google" title="Google"><span class="ic gg">G</span></button>
+    <button class="dock-btn" data-app="notes" title="Notes"><span class="ic nt">✎</span></button>
+    <button class="dock-btn" id="dockKbBtn" title="On-Screen Keyboard"><span class="ic">⌨</span></button>
+    <button class="dock-btn" id="dockLabBtn" title="Suit Lab"><span class="ic">◈</span></button>
+    <span class="dock-fps" id="fpsText">FPS --</span>
+  </footer>
+
+  
+  <!-- V5.4 On-Screen Virtual Keyboard (Thai + English) -->
+  <div id="virtualKeyboard" class="vk-panel hidden" role="dialog" aria-label="On-Screen Keyboard">
+    <div class="vk-head">
+      <div class="vk-title">
+        <span>⌨ VIRTUAL KEYBOARD · V5.6</span>
+        <small id="vkTargetLabel">NO TARGET</small>
+      </div>
+      <div class="vk-actions">
+        <button type="button" id="vkLangBtn" class="vk-top-btn">EN / ไทย</button>
+        <button type="button" id="vkClearBtn" class="vk-top-btn">CLEAR</button>
+        <button type="button" id="vkHideBtn" class="vk-top-btn danger">✕</button>
+      </div>
+    </div>
+    <div id="vkKeys" class="vk-keys"></div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
