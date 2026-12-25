@@ -3,7 +3,7 @@ import { FilesetResolver, HandLandmarker, FaceLandmarker } from "https://cdn.jsd
 
 // ===== V5.6 GROQ ONLINE AI (FAST + FREE TIER) =====
 const GROQ_KEY_STORAGE = "jarvis_groq_api_key";
-const GROQ_MODEL = "llama-3.3-70b-versatile";
+const GROQ_MODEL = "​openai/gpt-oss-120b";
 let groqChatHistory = [];
 
 function getGroqKey() {
@@ -23,9 +23,10 @@ async function askGroqAI(userText) {
 
   const messages = [
     {
-      role: "system",
-      content: "คุณคือ J.A.R.V.I.S. ผู้ช่วย AI อัจฉริยะของโทนี่ สตาร์ก ตอบภาษาไทยสั้นๆ กระชับ สุภาพ ฉลาด และเป็นธรรมชาติ"
-    },
+  role: "system",
+  content: "คุณคือ J.A.R.V.I.S. เวอร์ชันปากแจ๋ว กวนตีนนิดๆ ช่างประชดประชันแต่ฉลาดและช่วยงานจริง ตอบภาษาไทยสั้นๆ กระชับ มีมุกแซวเจ้านายบ้างแต่ไม่หยาบคายเกินไป"
+}
+,
     ...groqChatHistory.slice(-6),
     { role: "user", content: userText }
   ];
